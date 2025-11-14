@@ -1,0 +1,409 @@
+/* ==================== */
+/* CSS Reset & Variables */
+/* ==================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Colors */
+  --purple-100: hsl(254, 88%, 90%);
+  --purple-500: hsl(256, 67%, 59%);
+  --yellow-100: hsl(31, 66%, 93%);
+  --yellow-500: hsl(39, 100%, 71%);
+  --white: hsl(0, 0%, 100%);
+  --black: hsl(0, 0%, 7%);
+  
+  /* Typography */
+  --font-family: 'DM Sans', sans-serif;
+  --font-size-base: 18px;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background-color: hsl(0, 0%, 95%);
+  line-height: 1.5;
+  color: var(--black);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ==================== */
+/* Main Container Grid */
+/* ==================== */
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 2rem;
+  margin: 0 auto;
+}
+
+/* ==================== */
+/* Card Base Styles */
+/* ==================== */
+
+.card {
+  border-radius: 12px;
+  padding: 2rem;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h1,
+.card h2 {
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.card h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 500;
+}
+
+.card h2 {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 500;
+}
+
+.card p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ==================== */
+/* Individual Card Layouts */
+/* ==================== */
+
+/* Hero Card - Main Purple */
+.card-hero {
+  grid-column: 2 / 4;
+  grid-row: 1 / 2;
+  background-color: var(--purple-500);
+  color: var(--white);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+}
+
+.hero-title {
+  margin-bottom: 1.5rem;
+}
+
+.highlight {
+  color: var(--yellow-500);
+}
+
+.italic {
+  font-style: italic;
+}
+
+.italic-purple {
+  font-style: italic;
+  color: var(--purple-500);
+}
+
+.stars {
+  width: 180px;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.review-text {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Multiple Accounts Card */
+.card-accounts {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.accounts-img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+/* Posting Schedule Card */
+.card-schedule {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+  background-color: var(--yellow-500);
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-img-wrapper {
+  height: 120px; 
+  overflow: hidden;
+}
+
+.schedule-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Best Time to Post Card */
+.card-timing {
+  grid-column: 4 / 5;
+  grid-row: 1 / 3;
+  background-color: hsl(254, 80%, 95%);
+  display: flex;
+  flex-direction: column;
+}
+
+.timing-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+  border-radius: 8px;
+}
+
+/* Follower Growth Card */
+.card-growth {
+  grid-column: 3 / 5;
+  grid-row: 3 / 4;
+  background-color: var(--purple-500);
+  color: var(--white);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.growth-img {
+  width: 50%;
+  max-width: 50%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+/* Audience Growth Stat Card */
+.card-stat {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+  background-color: var(--white);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-number {
+  font-size: clamp(3rem, 5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -2px;
+  margin-bottom: 0.5rem;
+}
+
+.avatars {
+  width: 180px;
+  height: auto;
+  margin-top: 1rem;
+}
+
+/* Create Content Card */
+.card-create {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  background-color: var(--yellow-100);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 2rem;
+}
+
+.create-btn {
+  width: 200px;
+  height: auto;
+  margin-top: 1.5rem;
+}
+
+/* AI Writing Card */
+.card-ai {
+  grid-column: 1 / 2;
+  grid-row: 2 / 4;
+  background-color: var(--yellow-500);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ai-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  border-radius: 8px;
+}
+
+/* ==================== */
+/* Footer Attribution */
+/* ==================== */
+
+.attribution {
+  font-size: 16px;
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--black);
+}
+
+.attribution a {
+  color: var(--purple-500);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.attribution a:hover {
+  color: var(--purple-100);
+  text-decoration: underline;
+}
+
+/* ==================== */
+/* Responsive Design */
+/* ==================== */
+
+/* Tablet Layout */
+@media screen and (max-width: 900px) {
+  .container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .card-hero {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+  }
+
+  .card-create {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+
+  .card-ai {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+  }
+
+  .card-accounts {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+  }
+
+  .card-schedule {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+  }
+
+  .card-timing {
+    grid-column: 1 / 3;
+    grid-row: 4 / 5;
+  }
+
+  .card-growth {
+    grid-column: 1 / 3;
+    grid-row: 5 / 6;
+  }
+
+  .card-stat {
+    grid-column: 1 / 3;
+    grid-row: 6 / 7;
+  }
+}
+
+/* Mobile Layout */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1rem 0.5rem;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .card-hero,
+  .card-create,
+  .card-ai,
+  .card-accounts,
+  .card-schedule,
+  .card-timing,
+  .card-growth,
+  .card-stat {
+    grid-column: 1 / 2;
+    grid-row: auto;
+  }
+
+  .card h1 {
+    font-size: 2rem;
+  }
+
+  .card h2 {
+    font-size: 1.5rem;
+  }
+
+  .stars {
+    width: 140px;
+  }
+
+  .avatars {
+    width: 140px;
+  }
+
+  .create-btn {
+    width: 160px;
+  }
+}
+
+/* Small Mobile */
+@media screen and (max-width: 480px) {
+  .card {
+    padding: 1.25rem;
+  }
+
+  .card h1 {
+    font-size: 1.75rem;
+  }
+
+  .card h2 {
+    font-size: 1.25rem;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+  }
+}
